@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Munim</title>
+<style>
+  :root{
+    --bg:#fbf6ee;--surface:#fff;--surface2:#fdf0e1;--ink:#2a2018;--muted:#7a6a58;
+    --faint:#a1917e;--accent:#c75b1e;--accent2:#e68a3f;--accent-soft:#f6e3d2;--line:#ecdcc8;
+    --shadow:0 1px 3px rgba(120,80,30,.08),0 10px 34px rgba(120,80,30,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+    display:flex;flex-direction:column;align-items:center;line-height:1.6}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);max-width:520px;width:calc(100% - 40px);margin:48px 0;
+    padding:0 0 30px;overflow:hidden}
+  .top{background:linear-gradient(135deg,#c75b1e,#e68a3f);color:#fff;padding:38px 30px 30px;text-align:center}
+  .mark{width:84px;height:84px;border-radius:22px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;
+    font-size:46px;font-weight:800;margin:0 auto 14px}
+  .top h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px}
+  .top p{margin:6px 0 0;opacity:.95;font-size:14.5px}
+  .body{padding:26px 30px 0}
+  .detected{text-align:center;color:var(--muted);font-size:14px;margin-bottom:16px}
+  .detected b{color:var(--ink)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    border:none;border-radius:14px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;
+    text-decoration:none;transition:transform .05s ease,box-shadow .2s ease}
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(199,91,30,.3)}
+  .btn.primary:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--surface2);color:var(--accent);margin-top:12px;font-size:15px;padding:13px}
+  .sub{text-align:center;color:var(--faint);font-size:12.5px;margin-top:10px}
+  .note{background:var(--surface2);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:12px 15px;margin:20px 0 0;font-size:13.5px;color:var(--muted)}
+  .note b{color:var(--accent)}
+  details{margin-top:14px;font-size:13.5px;color:var(--muted)}
+  summary{cursor:pointer;color:var(--accent);font-weight:600}
+  details ol{margin:8px 0 0;padding-left:20px}
+  details li{margin:5px 0}
+  .foot{text-align:center;color:var(--faint);font-size:12px;margin-top:22px}
+  .pill{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:11.5px;
+    font-weight:700;padding:3px 10px;border-radius:20px;margin-top:8px}
+  code{background:var(--surface2);padding:2px 6px;border-radius:5px;font-size:12.5px;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="mark">म</div>
+    <h1>Munim</h1>
+    <p>Aapka offline digital munim — bill, khata, byaj, stock</p>
+    <div class="pill" id="ver">Version 0.1.0</div>
+  </div>
+  <div class="body">
+    <div class="detected" id="detected">Aapka system pehchaan rahe hain…</div>
+
+    <a class="btn primary" id="mainBtn" href="#" download>
+      <span id="mainIcon">⬇</span> <span id="mainLabel">Download</span>
+    </a>
+    <div class="sub" id="mainSub"></div>
+
+    <a class="btn ghost" id="altBtn" href="#" download>
+      <span id="altLabel">Doosra version</span>
+    </a>
+
+    <div class="note">
+      <b>Pehli baar kholte waqt:</b>
+      <span id="installNote">—</span>
+    </div>
+
+    <details>
+      <summary>Install kaise karein? (poore steps)</summary>
+      <div id="macSteps">
+        <b>Mac par:</b>
+        <ol>
+          <li><code>.dmg</code> file par double-click.</li>
+          <li><b>Munim</b> icon ko <b>Applications</b> folder par drag karein.</li>
+          <li>Pehli baar: Munim par <b>right-click → Open → Open</b>.</li>
+          <li>Ab Launchpad/Spotlight se "Munim" kholein.</li>
+        </ol>
+      </div>
+      <div id="winSteps">
+        <b>Windows par:</b>
+        <ol>
+          <li><code>.exe</code> file par double-click.</li>
+          <li><i>"Windows protected your PC"</i> aaye to → <b>More info → Run anyway</b>.</li>
+          <li>Install hone ke baad Start menu se "Munim" kholein.</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="foot">Pehli baar: 10 din free trial · phir activation key chahiye</div>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     YAHAN ASLI DOWNLOAD URL DAALNE HAIN (GitHub Release se).
+     BizzNest-AI/munim-downloads ko apne GitHub username/repo se badlein.
+     ============================================================ */
+  const VERSION = "0.1.0";
+  const MAC_URL = "https://github.com/BizzNest-AI/munim-downloads/releases/latest/download/Munim-0.1.0-arm64.dmg";
+  const WIN_URL = "https://github.com/BizzNest-AI/munim-downloads/releases/latest/download/Munim-0.1.0-setup.exe";
+  const MAC_READY = true;   // Mac .dmg host ho jaaye to true
+  const WIN_READY = true;  // Windows .exe ban/host ho jaaye to true
+  /* ============================================================ */
+
+  const ua = navigator.userAgent;
+  const isWin = /Windows|Win64|Win32/i.test(ua);
+  const isMac = /Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad|iPod/i.test(ua);
+
+  const el = (id) => document.getElementById(id);
+  el("ver").textContent = "Version " + VERSION;
+
+  function setPrimary(label, url, ready, sub){
+    el("mainLabel").textContent = ready ? label : (label + " (jald aa raha hai)");
+    el("mainBtn").href = ready ? url : "#";
+    el("mainSub").textContent = sub || "";
+    if(!ready){ el("mainBtn").style.opacity=".55"; el("mainBtn").style.pointerEvents="none"; }
+  }
+  function setAlt(label, url, ready){
+    el("altLabel").textContent = ready ? label : (label + " (jald)");
+    el("altBtn").href = ready ? url : "#";
+    if(!ready){ el("altBtn").style.opacity=".55"; el("altBtn").style.pointerEvents="none"; }
+  }
+
+  const macNote = "Mac ‘Apple cannot verify…’ keh sakta hai — Munim par <b>right-click → Open → Open</b>. (Sirf pehli baar.)";
+  const winNote = "Windows ‘protected your PC’ keh sakta hai — <b>More info → Run anyway</b>. (Sirf pehli baar.)";
+
+  if(isWin){
+    el("detected").innerHTML = "Aapka system: <b>Windows</b>";
+    setPrimary("Download for Windows (.exe)", WIN_URL, WIN_READY, "Windows 10 / 11");
+    setAlt("Mac ke liye (.dmg)", MAC_URL, MAC_READY);
+    el("installNote").innerHTML = winNote;
+  } else if(isMac){
+    el("detected").innerHTML = "Aapka system: <b>Mac</b>";
+    setPrimary("Download for Mac (.dmg)", MAC_URL, MAC_READY, "Apple Silicon Mac (M1/M2/M3/M4)");
+    setAlt("Windows ke liye (.exe)", WIN_URL, WIN_READY);
+    el("installNote").innerHTML = macNote;
+  } else {
+    el("detected").innerHTML = "System pehchaan nahi paaye — apna version chunein:";
+    setPrimary("Download for Mac (.dmg)", MAC_URL, MAC_READY, "Apple Silicon Mac");
+    setAlt("Download for Windows (.exe)", WIN_URL, WIN_READY);
+    el("installNote").innerHTML = macNote + "<br>" + winNote;
+  }
+
+  // auto-start download for the detected OS (agar ready hai); browser block kare to button hai hi
+  const autoUrl = isWin ? (WIN_READY && WIN_URL) : (MAC_READY && MAC_URL);
+  if(autoUrl){
+    setTimeout(() => {
+      const a = document.createElement("a");
+      a.href = autoUrl; a.download = "";
+      document.body.appendChild(a); a.click(); a.remove();
+    }, 700);
+  }
+</script>
+</body>
+</html>
